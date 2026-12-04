@@ -190,41 +190,44 @@
       <div class="tag-bar" id="tagBar"></div>
     </div>
 
-    <!-- Copy and paste this article block whenever you want to add a new post -->
-    <article class="post-card">
-      <div class="post-meta">
-        <span class="tag">test tag</span>
-        <span>December 4, 2026</span>
-      </div>
-      <h2>test</h2>
-      <p>
-        test
-      </p>
-    </article>
-    
-    <article class="post-card">
-      <div class="post-meta">
-        <span class="tag">Site Update</span>
-        <span>December 4, 2026</span>
-      </div>
-      <h2>Ramos Street Website Is Live!</h2>
-      <p>
-        Welcome to the brand-new website for Ramos Street, San Isidro Compound! 
-        Check back here for upcoming neighborhood updates, announcements, and community notes.
-      </p>
-    </article>
+    <!-- Posts are listed oldest-to-newest in HTML, and automatically flipped newest-first on the page -->
+    <div id="postList">
+      <article class="post-card">
+        <div class="post-meta">
+          <span class="tag">Reminder</span>
+          <span>December 1, 2026</span>
+        </div>
+        <h2>Keep Our Street Clean & Clear</h2>
+        <p>
+          A friendly reminder to keep pathways clear for pedestrians and vehicles, and to follow 
+          Barangay San Isidro's regular garbage collection schedule.
+        </p>
+      </article>
 
-    <article class="post-card">
-      <div class="post-meta">
-        <span class="tag">Reminder</span>
-        <span>December 1, 2026</span>
-      </div>
-      <h2>Keep Our Street Clean & Clear</h2>
-      <p>
-        A friendly reminder to keep pathways clear for pedestrians and vehicles, and to follow 
-        Barangay San Isidro's regular garbage collection schedule.
-      </p>
-    </article>
+      <article class="post-card">
+        <div class="post-meta">
+          <span class="tag">Site Update</span>
+          <span>December 4, 2026</span>
+        </div>
+        <h2>Ramos Street Website Is Live!</h2>
+        <p>
+          Welcome to the brand-new website for Ramos Street, San Isidro Compound! 
+          Check back here for upcoming neighborhood updates, announcements, and community notes.
+        </p>
+      </article>
+
+      <article class="post-card">
+        <div class="post-meta">
+          <span class="tag">test tag</span>
+          <span>December 4, 2026</span>
+        </div>
+        <h2>test</h2>
+        <p>
+          test
+        </p>
+      </article>
+      <!-- ADD NEW POSTS RIGHT ABOVE THIS LINE -->
+    </div>
 
     <div id="emptyState" class="empty-state">
       No news posts match your search or tag filter.
@@ -232,7 +235,12 @@
   </main>
 
   <script>
-    const posts = Array.from(document.querySelectorAll('.post-card'));
+    const postList = document.getElementById('postList');
+    const posts = Array.from(postList.querySelectorAll('.post-card')).reverse();
+
+    // Re-append posts in reverse order so the bottom-most HTML post appears at the very top
+    posts.forEach(post => postList.appendChild(post));
+
     const tagBar = document.getElementById('tagBar');
     const searchInput = document.getElementById('searchInput');
     const emptyState = document.getElementById('emptyState');
@@ -249,14 +257,12 @@
         if (key && !tagMap.has(key)) {
           tagMap.set(key, rawText);
         }
-        // Clicking a tag badge inside a post filters by that tag too
         tagEl.addEventListener('click', () => {
           selectTag(key);
         });
       });
     });
 
-    // Build filter buttons automatically
     function buildTagButtons() {
       tagBar.innerHTML = '';
 
