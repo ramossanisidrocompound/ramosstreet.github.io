@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Ramos Street | San Isidro Compound</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+      background-color: #f3f4f6;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 2.2rem;
+    }
+    .hero p {
+      margin: 0 auto;
+      max-width: 600px;
+      font-size: 1.1rem;
+      color: #dbeafe;
+    }
+    .container {
+      max-width: 800px;
+      margin: -30px auto 40px;
+      padding: 0 20px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #1e3a8a;
+      font-size: 1.35rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .info-box {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      border-left: 4px solid #2563eb;
+    }
+    .info-box h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: #111827;
+    }
+    .info-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 20px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+    footer {
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.85rem;
+      padding-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Ramos Street — San Isidro Compound</h1>
+    <p>A peaceful residential community located in Barangay San Isidro, Parañaque City.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>About Our Street</h2>
+      <p>
+        Welcome to the official community page for <strong>Ramos Street, San Isidro Compound</strong>. 
+        Tucked conveniently near Dr. A. Santos Avenue in Barangay San Isidro, our street is home to 
+        friendly neighbors, local sari-sari stores, and a close-knit community spirit.
+      </p>
+      <a href="#community" class="btn">Explore Community Info</a>
+    </section>
+
+    <section class="card" id="community">
+      <h2>Quick Neighborhood Highlights</h2>
+      <div class="grid">
+        <div class="info-box">
+          <h3>📍 Location</h3>
+          <p>San Isidro Compound, Brgy. San Isidro, Parañaque, Metro Manila.</p>
+        </div>
+        <div class="info-box">
+          <h3>🏡 Community</h3>
+          <p>Safe, welcoming residential area for families and long-time residents.</p>
+        </div>
+        <div class="info-box">
+          <h3>📢 Announcements</h3>
+          <p>Stay updated on barangay schedules, clean-up drives, and compound news.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Ramos Street, San Isidro Compound Community
+  </footer>
+
+</body>
+</html>
