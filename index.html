@@ -16,11 +16,49 @@
       padding: 0;
       background-color: #f3f4f6;
     }
+    .navbar {
+      background-color: #172554;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .nav-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links a {
+      color: #bfdbfe;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+      background-color: #1e40af;
+    }
     .hero {
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #ffffff;
       text-align: center;
-      padding: 80px 20px;
+      padding: 70px 20px 80px;
     }
     .hero h1 {
       margin: 0 0 10px;
@@ -113,6 +151,16 @@
 </head>
 <body>
 
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Ramos Street</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="news.html">News</a>
+      </div>
+    </div>
+  </nav>
+
   <header class="hero">
     <h1>Ramos Street — San Isidro Compound</h1>
     <p>A peaceful residential community located in Barangay San Isidro, Parañaque City.</p>
@@ -165,7 +213,7 @@
       </a>
       
       <div>
-        <span class="coords">Type this into Google Maps if it won't open: 14°28'20.4"N 121°00'15.5"E</span>
+        <span class="coords">14°28'20.4"N 121°00'15.5"E</span>
       </div>
       <a href="https://google.com" target="_blank" rel="noopener" class="btn">Open in Google Maps</a>
     </section>
