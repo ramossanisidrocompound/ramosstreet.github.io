@@ -72,6 +72,53 @@
       margin: -30px auto 60px;
       padding: 0 20px;
     }
+    .filter-card {
+      background: #ffffff;
+      padding: 20px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+    }
+    .search-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .tag-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .filter-btn {
+      background-color: #f3f4f6;
+      color: #374151;
+      border: 1px solid #e5e7eb;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      background-color: #e5e7eb;
+    }
+    .filter-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
     .post-card {
       background: #ffffff;
       padding: 28px 32px;
@@ -82,7 +129,8 @@
     .post-meta {
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 8px;
       font-size: 0.85rem;
       color: #6b7280;
@@ -94,6 +142,10 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .tag:hover {
+      background-color: #bfdbfe;
     }
     .post-card h2 {
       margin: 0 0 10px;
@@ -103,6 +155,14 @@
     .post-card p {
       margin: 0;
       color: #374151;
+    }
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 12px;
+      color: #6b7280;
     }
   </style>
 </head>
@@ -124,8 +184,14 @@
   </header>
 
   <main class="container">
+    <!-- Search & Auto-Generated Tag Filter Bar -->
+    <div class="filter-card">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search posts or tags (e.g., Site Update, test tag)...">
+      <div class="tag-bar" id="tagBar"></div>
+    </div>
+
     <!-- Copy and paste this article block whenever you want to add a new post -->
-  <article class="post-card">
+    <article class="post-card">
       <div class="post-meta">
         <span class="tag">test tag</span>
         <span>December 4, 2026</span>
@@ -159,7 +225,91 @@
         Barangay San Isidro's regular garbage collection schedule.
       </p>
     </article>
+
+    <div id="emptyState" class="empty-state">
+      No news posts match your search or tag filter.
+    </div>
   </main>
+
+  <script>
+    const posts = Array.from(document.querySelectorAll('.post-card'));
+    const tagBar = document.getElementById('tagBar');
+    const searchInput = document.getElementById('searchInput');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeTag = 'all';
+
+    // Automatically scan all posts and collect every unique tag
+    const tagMap = new Map();
+    posts.forEach(post => {
+      const postTags = Array.from(post.querySelectorAll('.tag'));
+      postTags.forEach(tagEl => {
+        const rawText = tagEl.textContent.trim();
+        const key = rawText.toLowerCase();
+        if (key && !tagMap.has(key)) {
+          tagMap.set(key, rawText);
+        }
+        // Clicking a tag badge inside a post filters by that tag too
+        tagEl.addEventListener('click', () => {
+          selectTag(key);
+        });
+      });
+    });
+
+    // Build filter buttons automatically
+    function buildTagButtons() {
+      tagBar.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.className = 'filter-btn active';
+      allBtn.textContent = 'All';
+      allBtn.dataset.tag = 'all';
+      allBtn.addEventListener('click', () => selectTag('all'));
+      tagBar.appendChild(allBtn);
+
+      tagMap.forEach((label, key) => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.textContent = label;
+        btn.dataset.tag = key;
+        btn.addEventListener('click', () => selectTag(key));
+        tagBar.appendChild(btn);
+      });
+    }
+
+    function selectTag(tagKey) {
+      activeTag = tagKey;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tag === tagKey);
+      });
+      filterPosts();
+    }
+
+    function filterPosts() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      posts.forEach(post => {
+        const postTags = Array.from(post.querySelectorAll('.tag')).map(t => t.textContent.trim().toLowerCase());
+        const postText = post.textContent.toLowerCase();
+
+        const matchesTag = activeTag === 'all' || postTags.includes(activeTag);
+        const matchesSearch = query === '' || postText.includes(query);
+
+        if (matchesTag && matchesSearch) {
+          post.style.display = '';
+          visibleCount++;
+        } else {
+          post.style.display = 'none';
+        }
+      });
+
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    buildTagButtons();
+    searchInput.addEventListener('input', filterPosts);
+  </script>
 
 </body>
 </html>
