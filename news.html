@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News & Updates | Ramos Street</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+      background-color: #f3f4f6;
+    }
+    .navbar {
+      background-color: #172554;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .nav-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links a {
+      color: #bfdbfe;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+      background-color: #1e40af;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      text-align: center;
+      padding: 60px 20px 70px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+    .hero p {
+      margin: 0 auto;
+      max-width: 600px;
+      font-size: 1.05rem;
+      color: #dbeafe;
+    }
+    .container {
+      max-width: 800px;
+      margin: -30px auto 60px;
+      padding: 0 20px;
+    }
+    .post-card {
+      background: #ffffff;
+      padding: 28px 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+    }
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+    .tag {
+      background-color: #dbeafe;
+      color: #1e40af;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    .post-card h2 {
+      margin: 0 0 10px;
+      color: #111827;
+      font-size: 1.3rem;
+    }
+    .post-card p {
+      margin: 0;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Ramos Street</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="news.html" class="active">News</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Street News & Updates</h1>
+    <p>Latest announcements, site updates, and happenings around Ramos Street.</p>
+  </header>
+
+  <main class="container">
+    <!-- Copy and paste this article block whenever you want to add a new post -->
+    <article class="post-card">
+      <div class="post-meta">
+        <span class="tag">Site Update</span>
+        <span>December 4, 2026</span>
+      </div>
+      <h2>Ramos Street Website Is Live!</h2>
+      <p>
+        Welcome to the brand-new website for Ramos Street, San Isidro Compound! 
+        Check back here for upcoming neighborhood updates, announcements, and community notes.
+      </p>
+    </article>
+
+    <article class="post-card">
+      <div class="post-meta">
+        <span class="tag">Reminder</span>
+        <span>December 1, 2026</span>
+      </div>
+      <h2>Keep Our Street Clean & Clear</h2>
+      <p>
+        A friendly reminder to keep pathways clear for pedestrians and vehicles, and to follow 
+        Barangay San Isidro's regular garbage collection schedule.
+      </p>
+    </article>
+  </main>
+
+</body>
+</html>
