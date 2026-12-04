@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Welcome to Ramos Street | San Isidro Compound</title>
-  <link rel="stylesheet" href="https://unpkg.com" />
   <style>
     html {
       scroll-behavior: smooth;
@@ -85,12 +84,24 @@
     .btn:hover {
       background-color: #1d4ed8;
     }
-    #map {
+    .location-card {
       margin-top: 16px;
-      height: 350px;
-      width: 100%;
+      padding: 24px;
       border-radius: 8px;
-      border: 1px solid #e5e7eb;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .coords {
+      font-family: monospace;
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.9rem;
     }
   </style>
 </head>
@@ -142,25 +153,14 @@
     <section class="card" id="location">
       <h2>Find Us on the Map</h2>
       <p>Located in San Isidro Compound, Barangay San Isidro, Parañaque City.</p>
-      <div id="map"></div>
-      <a href="https://google.com" target="_blank" rel="noopener" class="btn">Open in Google Maps</a>
+      <div class="location-card">
+        <strong>Ramos Street, San Isidro Compound</strong>
+        <span>Barangay San Isidro, Parañaque, 1700 Metro Manila</span>
+        <span class="coords">14°28'20.4"N 121°00'15.5"E</span>
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn">Open in Google Maps</a>
+      </div>
     </section>
   </main>
-
-  <script src="https://unpkg.com"></script>
-  <script>
-    const coords = [14.472333, 121.004306];
-    const map = L.map('map').setView(coords, 18);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap'
-    }).addTo(map);
-
-    L.marker(coords).addTo(map)
-      .bindPopup('<b>Ramos Street</b><br>San Isidro Compound')
-      .openPopup();
-  </script>
 
 </body>
 </html>
